@@ -1,0 +1,11 @@
+{
+  "name": "razy-discount-calculator",
+  "version": "1.0.0",
+  "description": "Discount calculator with stacked coupon discount, GST/tax, quantity, savings and effective discount. Runs in the browser.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve . -l 4174",
+    "test": "node --test tests/*.test.js"
+  }
+}

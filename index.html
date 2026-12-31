@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAZY Discount Calculator — Percent Off, GST & Savings</title>
+<meta name="description" content="Calculate percent-off prices with an extra coupon discount, GST/tax and quantity. See savings and effective discount. Runs in the browser.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header class="wrap top"><p class="brand">RAZY</p><h1>Discount Calculator</h1>
+<p class="sub">Percent off, an extra coupon discount, GST/tax and quantity — with your exact savings and effective discount. Runs in your browser; nothing is uploaded.</p></header>
+<main class="wrap grid">
+<section class="card"><h2>Price details</h2>
+<label>Original price per item (₹)<input type="number" id="price" min="0" step="any" value="1999"></label>
+<div class="row"><label>Discount (%)<input type="number" id="discount" min="0" max="100" step="any" value="40"></label>
+<label>Extra coupon (%)<input type="number" id="extra" min="0" max="100" step="any" value="0"></label></div>
+<div class="row"><label>Tax / GST (%)<input type="number" id="tax" min="0" max="100" step="any" value="0"></label>
+<label>Quantity<input type="number" id="qty" min="1" step="1" value="1"></label></div>
+<div class="actions"><button type="button" data-off="10">10% off</button><button type="button" data-off="25">25% off</button><button type="button" data-off="50">50% off</button><button type="button" data-off="70">70% off</button></div>
+<p class="error" id="error" role="alert"></p>
+<div class="actions"><button class="primary" id="copy" type="button">Copy result</button></div>
+<p class="hint">Stacked discounts compound: 50% + extra 10% is 55% off in total, not 60%.</p></section>
+<section class="card"><h2>Result</h2><div id="result"></div></section>
+</main><footer class="wrap">Built by Rishi Singh — RAZY. No sign-up, no tracking, works offline after load.</footer>
+<script src="src/logic.js"></script><script src="src/app.js"></script></body></html>
