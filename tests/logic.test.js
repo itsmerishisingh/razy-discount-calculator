@@ -1,0 +1,11 @@
+const test=require("node:test"); const assert=require("node:assert/strict");
+const {calculateDiscount,priceBeforeDiscount,formatINR}=require("../src/logic.js");
+test("simple percent off",()=>{const r=calculateDiscount({price:1000,discountPct:20});assert.equal(r.unitAfterDiscount,800);assert.equal(r.total,800);assert.equal(r.savings,200);});
+test("stacked discounts compound, not add",()=>{const r=calculateDiscount({price:1000,discountPct:50,extraPct:10});assert.equal(r.unitAfterDiscount,450);assert.equal(r.effectivePct,55);});
+test("tax applied after discount",()=>{const r=calculateDiscount({price:1000,discountPct:10,taxPct:18});assert.equal(r.unitFinal,1062);assert.equal(r.taxAmount,162);});
+test("quantity multiplies totals",()=>{const r=calculateDiscount({price:499,discountPct:10,quantity:3});assert.equal(r.originalTotal,1497);assert.equal(r.total,1347.3);});
+test("100 percent off is free",()=>{const r=calculateDiscount({price:999,discountPct:100,taxPct:18});assert.equal(r.total,0);assert.equal(r.effectivePct,100);});
+test("paise rounding",()=>{const r=calculateDiscount({price:199,discountPct:33});assert.equal(r.unitAfterDiscount,133.33);});
+test("invalid inputs rejected",()=>{assert.equal(calculateDiscount({price:-5}).ok,false);assert.equal(calculateDiscount({price:100,discountPct:101}).ok,false);assert.equal(calculateDiscount({price:100,quantity:0}).ok,false);});
+test("reverse: original price before discount",()=>{assert.equal(priceBeforeDiscount(800,20).original,1000);assert.equal(priceBeforeDiscount(800,100).ok,false);});
+test("Indian formatting",()=>{assert.equal(formatINR(123456.5),"₹1,23,456.50");});
